@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kedai Port Nasik Lemak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+
+/* ===== GALLERY DESIGN ===== */
+
+/* Desktop: 4 gambar setiap baris */
+#galleryGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 30px !important;
+}
+
+/* Semua kotak gambar sama saiz */
+#galleryGrid .card {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fffaf0;
+    border-radius: 12px;
+}
+
+/* Gambar tidak dipotong */
+#galleryGrid .gallery-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #fffaf0;
+}
+
+/* Video sama saiz dengan gambar */
+#galleryGrid video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #000;
+}
+
+/* Tablet: 3 gambar setiap baris */
+@media (max-width: 900px) {
+    #galleryGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Mobile: 2 gambar setiap baris */
+@media (max-width: 600px) {
+    #galleryGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+}
+
+:root{--g:#1f5a32;--gd:#123a20;--cream:#f8f1dc;--beige:#ece0be;--card:#fffaf0;--acc:#2e7d3e;--gold:#e6c36a;--text:#2b2a1d;--muted:#6d6a55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+h1,h2,h3{color:var(--g);margin:.2em 0}a{color:inherit}
+header{position:sticky;top:0;z-index:20;background:var(--gd);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:8px 20px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:bold;letter-spacing:.5px;color:var(--gold)}
+.logo img{height:46px;width:auto}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font:600 .8rem system-ui,sans-serif;letter-spacing:1.5px;text-transform:uppercase;padding:6px 0;border-bottom:2px solid transparent;color:var(--cream)}
+nav a.on,nav a:hover{color:var(--gold);border-color:var(--gold)}
+.tools{display:flex;gap:8px;align-items:center}
+.lang-select{height:36px;padding:0 9px;border:1px solid var(--gold);border-radius:18px;background:var(--cream);color:var(--gd);font:600 .78rem system-ui,sans-serif;cursor:pointer}
+@media(max-width:420px){.lang-select{padding:0 6px;font-size:.7rem}.tools{gap:5px}}
+.cartb{width:40px;height:40px;border-radius:50%;border:0;background:var(--gold);color:var(--gd);display:grid;place-items:center;cursor:pointer;position:relative}
+.badge{position:absolute;top:-4px;right:-4px;background:#c0392b;color:#fff;border-radius:10px;font:700 .65rem system-ui;padding:1px 5px}
+.burger{display:none;background:none;border:0;color:var(--cream);font-size:1.7rem;cursor:pointer}
+.hero{height:480px;position:relative;overflow:hidden;background:linear-gradient(135deg,#123a20,#2e7d3e);color:#fff}
+.sl{position:absolute;inset:0;opacity:0;transition:opacity 1s;background:linear-gradient(135deg,#123a20,#2e7d3e)}
+.sl.on{opacity:1}
+.sl img,.sl video{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:rgba(10,30,15,.45)}
+.ht{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:20px}
+.ht h1{color:#fff;font-size:clamp(2rem,6vw,3.8rem);letter-spacing:2px;margin:0;text-transform:uppercase}
+.ht p{margin:.5em 0 1.2em}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);color:#fff;border:0;width:42px;height:42px;border-radius:50%;font-size:1.3rem;cursor:pointer;z-index:3}
+.arrow.l{left:12px}.arrow.r{right:12px}
+.dots{position:absolute;bottom:14px;left:0;right:0;text-align:center;z-index:3}
+.dots i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ffffff80;margin:0 4px;cursor:pointer}
+.dots i.on{background:var(--gold)}
+.btn{display:inline-block;background:var(--acc);color:#fff;border:0;padding:11px 26px;border-radius:30px;font:600 .9rem system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.o{background:none;border:2px solid var(--acc);color:var(--acc)}
+.btn:disabled{opacity:.5}
+main{max-width:1100px;margin:auto;padding:30px 20px}
+.view{display:none}.view.on{display:block}
+.sec{text-align:center;margin:30px 0 18px}.sec h2{font-size:1.8rem}
+.sec:after{content:"";display:block;width:90px;height:4px;background:var(--acc);border-radius:3px;margin:8px auto 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{background:var(--card);border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(30,60,30,.15)}
+.ph{position:relative;aspect-ratio:1;cursor:pointer;background:#3d7a28}
+.ph svg,.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .b{padding:12px}.card h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.5px;margin:0}.card .description{font: .82rem/1.45 system-ui,sans-serif;color:var(--muted);margin:7px 0 10px;min-height:2.9em}
+.code{font:.7rem system-ui;color:var(--muted)}
+.price{color:var(--acc);font-weight:bold;margin:4px 0 8px}
+.card .btn{width:100%;padding:8px}
+.bar{text-align:center;margin-bottom:20px}
+.bar input{padding:10px 16px;border-radius:30px;border:1px solid var(--beige);min-width:240px;background:#fff;font-size:1rem}
+.category-filter{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:-4px 0 22px}
+.category-filter button{background:#fffaf0;color:var(--g);border:1px solid var(--acc);padding:9px 22px;border-radius:24px;font:600 .9rem system-ui,sans-serif;cursor:pointer}
+.category-filter button.active,.category-filter button:hover{background:var(--acc);color:#fff}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.box{background:var(--card);padding:22px;border-radius:12px;box-shadow:0 2px 10px rgba(30,60,30,.12)}
+.promo{background:linear-gradient(120deg,var(--g),#3f8f50);color:#fff;border-radius:12px;padding:22px}
+.promo h3{color:var(--gold)}.tag{font:600 .7rem system-ui;background:var(--gold);color:var(--gd);padding:3px 10px;border-radius:20px}
+iframe.map{width:100%;height:340px;border:0;border-radius:12px}
+.shop{width:100%;aspect-ratio:16/10;border-radius:12px;object-fit:cover;background:var(--beige)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}.modal .box{max-width:420px;width:100%;max-height:90vh;overflow:auto}
+label.opt{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--beige);cursor:pointer}
+.drawer{position:fixed;top:0;right:-420px;width:min(400px,100%);height:100%;background:var(--card);z-index:60;transition:right .25s;padding:20px;overflow:auto;box-shadow:-4px 0 18px rgba(0,0,0,.3)}
+.drawer.on{right:0}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--beige);font-size:.92rem}
+.cart-item{padding:12px 0;border-bottom:1px solid var(--beige)}
+.cart-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;font-weight:700}
+.cart-item-nameprice{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex:1}
+.cart-item-price{white-space:nowrap}
+.cart-breakdown{margin:7px 0 0 10px;font: .84rem/1.55 system-ui,sans-serif;color:var(--muted)}
+.cart-breakdown-line{display:flex;justify-content:space-between;gap:12px;padding:2px 0}
+.cart-item-total{display:flex;justify-content:space-between;gap:10px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--beige);font-weight:700;color:var(--g)}
+.cart-remarks{display:block;width:100%;box-sizing:border-box;margin-top:9px;padding:9px 10px;border:1px solid var(--beige);border-radius:8px;background:#fffaf0;color:var(--ink);font: .88rem/1.4 system-ui,sans-serif;resize:vertical;min-height:54px}
+.cart-remove{color:#a33;text-decoration:none;font-weight:700;padding-left:6px}
+.cart-grand-total{font-size:1.05rem;padding:12px 0;border-top:2px solid var(--beige)}
+
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25a244;color:#fff;display:grid;place-items:center;z-index:40;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+.pay label.m{display:flex;gap:10px;align-items:center;padding:14px;border:2px solid var(--beige);border-radius:10px;margin:10px 0;cursor:pointer;background:#fff}
+.pay label.m.on{border-color:var(--acc)}
+.pay input[type=number]{padding:10px;border-radius:8px;border:1px solid var(--beige);width:100%;font-size:1rem}
+.qr{width:220px;height:220px;object-fit:contain;background:#fff;border:1px solid var(--beige);display:block;margin:10px auto}
+.status{text-align:center;padding:22px;border-radius:12px;color:#fff;font-size:1.2rem;margin-top:14px}
+.status.ok{background:#2e7d3e}.status.no{background:#b3392b}.status.pen{background:#b88a1a}
+.music{position:fixed;left:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:none}
+.music.on{display:block}
+footer{background:var(--gd);color:#e6dfc4;margin-top:40px;padding:34px 20px;font-size:.9rem}
+.fg{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+footer h4{color:var(--gold);margin:0 0 8px}footer a{display:block;text-decoration:none;padding:2px 0}
+.copy{text-align:center;margin-top:20px;opacity:.7}
+.feedback-box{max-width:700px;margin:0 auto}
+#feedbackForm{display:grid;gap:8px}
+#feedbackForm input,#feedbackForm textarea{width:100%;box-sizing:border-box;padding:11px;border:1px solid var(--beige);border-radius:8px;font:1rem system-ui;background:#fff;margin-bottom:8px}
+#feedbackForm input:focus,#feedbackForm textarea:focus{outline:2px solid var(--acc);outline-offset:2px}
+.rating-stars{display:flex;align-items:center;gap:7px;margin:2px 0 4px}
+.rating-star{border:0;background:transparent;color:#c9c9c9;font-size:2rem;line-height:1;padding:2px;cursor:pointer}
+.rating-star.active{color:#b88a1a}
+.rating-star:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:5px}
+.rating-caption{font-size:.88rem;color:var(--muted);margin:0 0 8px}
+.feedback-status{display:none;padding:11px 13px;border-radius:8px;margin:4px 0 10px;background:#e8f4e9;color:#205c31;font: .92rem system-ui}
+.feedback-status.show{display:block}
+#feedbackList{display:grid;gap:12px}
+.feedback-entry{background:#fff;border:1px solid var(--beige);border-radius:9px;padding:12px}
+.feedback-entry p{margin:5px 0}
+.gallery-photo{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.social-link{display:flex;align-items:center;justify-content:center;gap:12px;text-decoration:none;font-weight:bold;color:var(--g)}
+.social-link svg{width:30px;height:30px;fill:currentColor;flex-shrink:0}
+.social-link:hover{transform:translateY(-2px)}
+.delivery-link{grid-column:auto}
+@media(max-width:760px){
+.burger{display:block}
+nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--gd);flex-direction:column;padding:12px 20px;gap:12px}
+nav.open{display:flex}
+.two{grid-template-columns:1fr}
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.hero{height:380px}
+}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="#home">
+  <img src="logo.png" alt="Kedai Port Nasik Lemak logo"
+  onerror="this.remove()">
+  <span>KEDAI PORT NASIK LEMAK</span>
+</a>
+ <nav id="nav"><a href="#home" data-v="home">Home</a><a href="#menu" data-v="menu">Menu</a><a href="#location" data-v="location">Location</a><a href="#gallery" data-v="gallery">Gallery</a><a href="#about" data-v="about">About Us</a></nav>
+ <div class="tools">
+  <select id="languageSelect" class="lang-select" aria-label="Select language" title="Select language"><option value="en">EN</option><option value="bm">BM</option></select>
+  <button class="cartb" id="cartBtn" aria-label="Cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a1 1 0 0 0 1 .8h9.3a1 1 0 0 0 1-.8L21 7H6"/></svg><span class="badge" id="cnt">0</span></button>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+ </div>
+</header>
+
+<section class="hero" id="heroBox">
+ <div id="slides"></div><div class="shade"></div>
+ <div class="ht"><p style="letter-spacing:4px;font-family:system-ui;font-size:.8rem;margin:0">WELCOME TO</p><h1>Kedai Port Nasik Lemak</h1><p>Authentic nasi lemak with fiery sambal, freshly prepared every day Since 2019.</p><div><a class="btn" href="#menu">View Menu</a></div></div>
+ <button class="arrow l" onclick="go(-1)" aria-label="Previous">‹</button><button class="arrow r" onclick="go(1)" aria-label="Next">›</button>
+ <div class="dots" id="dots"></div>
+</section>
+
+<main>
+<div class="view" id="v-home">
+ <div class="sec"><h2>Welcome</h2></div>
+ <p style="text-align:center;max-width:700px;margin:auto">From fragrant coconut rice to our spicy homemade sambal, every plate at Kedai Port Nasik Lemak is freshly prepared. Come and enjoy a meal with family and friends.</p>
+ <div class="sec"><h2>Best Sellers</h2></div><div class="grid" id="best"></div>
+ <div class="sec"><h2>Customer Feedback</h2></div>
+ <p style="text-align:center">We would love to hear from you. Leave your rating, name and comment.</p>
+ <div class="box feedback-box">
+  <form id="feedbackForm">
+   <label for="feedbackName">Your Name</label><input id="feedbackName" required maxlength="60" placeholder="Enter your name">
+   <label id="feedbackRatingLabel">Rating</label>
+   <input type="hidden" id="feedbackRating" value="">
+   <div class="rating-stars" id="ratingStars" role="group" aria-labelledby="feedbackRatingLabel">
+    <button class="rating-star" type="button" data-rating="1" aria-label="1 star" aria-pressed="false">★</button>
+    <button class="rating-star" type="button" data-rating="2" aria-label="2 stars" aria-pressed="false">★</button>
+    <button class="rating-star" type="button" data-rating="3" aria-label="3 stars" aria-pressed="false">★</button>
+    <button class="rating-star" type="button" data-rating="4" aria-label="4 stars" aria-pressed="false">★</button>
+    <button class="rating-star" type="button" data-rating="5" aria-label="5 stars" aria-pressed="false">★</button>
+   </div>
+   <p class="rating-caption" id="ratingCaption" aria-live="polite">Select your rating</p>
+   <label for="feedbackComment">Your Feedback</label><textarea id="feedbackComment" required maxlength="500" rows="3" placeholder="Write your feedback..."></textarea>
+   <p class="feedback-status" id="feedbackStatus" role="status" aria-live="polite"></p>
+   <button class="btn" type="submit">Submit Feedback</button>
+  </form>
+  <div class="sec"><h2>Customer Reviews</h2></div><div id="feedbackList"></div>
+ </div>
+</div>
+
+<div class="view" id="v-menu">
+ <div class="sec"><h2>Main Dishes</h2></div>
+ <div class="bar"><input id="q" type="search" placeholder="Search menu…"></div>
+ <div class="category-filter" id="categoryFilter">
+  <button type="button" class="active" data-category="all" onclick="setCategory('all')">All</button>
+  <button type="button" data-category="eggs" onclick="setCategory('eggs')">Eggs</button>
+  <button type="button" data-category="chicken" onclick="setCategory('chicken')">Chicken</button>
+  <button type="button" data-category="squid" onclick="setCategory('squid')">Squid</button>
+  <button type="button" data-category="Add-on" onclick="setCategory('Add-on')">Add-on</button>
+ </div>
+ <div class="grid" id="menuGrid"></div>
+</div>
+
+<div class="view" id="v-location">
+ <div class="sec"><h2>Our Location</h2></div>
+ <div class="two">
+  <div><img class="shop" src="shop.jpg" alt="Our shop" onerror="this.style.display='none'"><iframe class="map" style="margin-top:14px" title="Map" loading="lazy" src="https://www.google.com/maps?q=Port+Nasik+Lemak&amp;output=embed"></iframe></div>
+  <div class="box"><h3>Kedai Port Nasik Lemak</h3>
+   <p>📍 Address: C-188,Lorong 12,Taman Sejati Indah,08000 Sungai Petani,Kedah</p>
+   <p>🕖 Opening hours: closed wednesday, 7:30 am – 11:30 am <small></small></p>
+   <p><a class="btn" href="https://www.google.com/maps/place/Port+Nasik+Lemak/data=!4m2!3m1!1s0x0:0x92537d3844121453" target="_blank" rel="noopener">Get Directions</a></p>
+   <p style="font-size:.85rem;color:var(--muted)">Look for the shop front shown in the photo.</p></div>
+ </div>
+</div>
+
+<div class="view" id="v-gallery">
+ <div class="sec"><h2>Gallery</h2></div>
+ <p style="text-align:center">Memories with Kedai Port Nasik Lemak.</p>
+ <div class="grid" id="galleryGrid" style="margin-top:120px"></div>
+</div> 
+
+<div class="view" id="v-about">
+ <div class="sec"><h2>About Us</h2></div>
+ <div class="two"><img src="aboutus.png" alt="Kedai Port Nasik Lemak" style="width:100%;aspect-ratio:300/220;object-fit:cover;border-radius:12px;">
+
+ <div><p>Kedai Port Nasik Lemak History.</p><p style="font-size:.85rem;color:var(--muted)">[PORT NASIK LEMAK began with a special recipe passed down through generations, inherited from the owner's beloved mother. Inspired by her mother's traditional cooking, the owner carries forward the family recipe with a passion for preserving the authentic taste and nostalgic flavours of traditional nasi lemak.
+
+As times change and food trends evolve, the owner decided to give traditional nasi lemak a modern twist by introducing a variety of creative and innovative menu selections that cater to today's younger generation. While embracing modern flavours and food trends, the original taste and heritage of traditional nasi lemak remain at the heart of every dish.
+
+The name PORT NASIK LEMAK carries a special meaning. The word “Port” represents a favourite destination or gathering place for nasi lemak lovers. It reflects the concept of a place where customers can explore and enjoy a wide variety of nasi lemak dishes, offering different flavours, combinations and choices to suit everyone's preferences.
+
+Established in 2019, PORT NASIK LEMAK aims to preserve the traditional family recipe while continuously introducing new ideas and innovations to make nasi lemak more exciting and appealing to every generation.]</p></div></div>
+
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:26px">
+  <div class="box"><h3>Vision</h3><p>To be the favourite nasi lemak destination.</p></div>
+  <div class="box"><h3>Mission</h3><p>Fresh food, friendly service, fair prices.</p></div>
+  <div class="box"><h3>Values</h3><p>Quality, cleanliness, authentic taste and honesty.</p></div>
+ </div>
+ <div class="sec"><h2>Why Choose Us</h2></div>
+ <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="box">🌿 Fresh ingredients daily</div><div class="box">🌶️ Homemade sambal</div><div class="box">💰 Affordable prices</div><div class="box">💬 Easy ordering</div></div>
+ <div class="sec"><h2>Contact Us</h2></div>
+ <div class="grid social-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+  <a class="box social-link" href="https://www.tiktok.com/@portnasiklemak19?_r=1&amp;_t=ZS-9CDMEeFXDMM" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 3c.4 2.1 1.6 3.4 3.4 3.5v3.2a8 8 0 0 1-3.4-.9v6.7a6.5 6.5 0 1 1-6.5-6.5c.4 0 .8 0 1.2.1v3.4a3.2 3.2 0 1 0 2.1 3V3z"/></svg>TikTok</a>
+  <a class="box social-link" href="https://wa.me/60135968476" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 7.5c-.4 0-.8.4-.8 1 0 2.8 3.5 6.3 6.3 6.3.6 0 1-.4 1-1l-1.6-.8-1 1c-1.2-.5-2.4-1.7-2.9-2.9l1-1z"/></svg>WhatsApp</a>
+  <a class="box social-link" href="https://www.instagram.com/portnasiklemak?evlk=MWZhOWp4cWprNXRhcQ==" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="1.2"/></svg>Instagram</a>
+  <a class="box social-link" href="https://foodpanda.go.link/47A0E" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-3.5 6.2a1.3 1.3 0 1 1-1.3 1.3 1.3 1.3 0 0 1 1.3-1.3zm7 0a1.3 1.3 0 1 1-1.3 1.3 1.3 1.3 0 0 1 1.3-1.3zM7.2 13h9.6a5 5 0 0 1-9.6 0z"/></svg>Order for Delivery - Foodpanda</a>
+ </div>
+</div>
+
+<div class="view pay" id="v-payment"></div>
+</main>
+
+<footer><div class="fg">
+ <div><h4>Kedai Port Nasik Lemak</h4><p>Authentic nasi lemak for everyone.</p></div>
+ <div><h4>Links</h4><a href="#home">Home</a><a href="#menu">Menu</a><a href="#location">Location</a><a href="#gallery">Gallery</a><a href="#about">About Us</a></div>
+ <div><h4>Contact Us</h4><a href="https://wa.me/60135968476" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.tiktok.com/@portnasiklemak19?_r=1&amp;_t=ZS-9CDMEeFXDMM" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/portnasiklemak?evlk=MWZhOWp4cWprNXRhcQ==" target="_blank" rel="noopener">Instagram</a><a href="https://foodpanda.go.link/47A0E" target="_blank" rel="noopener">Order for Delivery - Foodpanda</a></div>
+</div><div class="copy">© 2026 Kedai Port Nasik Lemak. All rights reserved.</div></footer>
+
+<a class="wa" href="https://wa.me/60135968476" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.300-.7-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.900c.1.200.1.400 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1c.2-.3.4-.2.6-.1l1.800.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg></a>
+<button class="btn music" id="music" onclick="toggleMusic()">🎵 Music: on</button>
+<div id="ytbox" style="position:fixed;width:1px;height:1px;overflow:hidden;opacity:0;left:0;bottom:0"></div>
+<div class="modal" id="modal"><div class="box" id="mbox"></div></div>
+<aside class="drawer" id="drawer"></aside>
+
+<script>
+/* ===== LANGUAGE SELECTOR: ENGLISH / BAHASA MELAYU ===== */
+const LANG_TEXT={
+"Home":"Utama","Menu":"Menu","Location":"Lokasi","Gallery":"Galeri","About Us":"Tentang Kami",
+"WELCOME TO":"SELAMAT DATANG KE","Authentic nasi lemak with fiery sambal, freshly prepared every day Since 2019.":"Nasi lemak asli dengan sambal pedas, disediakan segar setiap hari sejak 2019.","View Menu":"Lihat Menu",
+"Welcome":"Selamat Datang","From fragrant coconut rice to our spicy homemade sambal, every plate at Kedai Port Nasik Lemak is freshly prepared. Come and enjoy a meal with family and friends.":"Daripada nasi lemak yang harum hingga sambal pedas buatan sendiri, setiap hidangan di Kedai Port Nasik Lemak disediakan segar. Nikmati hidangan bersama keluarga dan rakan-rakan.",
+"Best Sellers":"Menu Terlaris","Customer Feedback":"Maklum Balas Pelanggan","We would love to hear from you. Leave your rating, name and comment.":"Kami ingin mendengar maklum balas anda. Berikan penilaian, nama dan komen anda.","Your Name":"Nama Anda","Enter your name":"Masukkan nama anda","Rating":"Penilaian","Select rating":"Pilih penilaian","Select your rating":"Pilih penilaian anda","Poor":"Lemah","Fair":"Sederhana","Good":"Baik","Very Good":"Sangat Baik","Excellent":"Cemerlang","★★★★★ - Excellent":"★★★★★ - Cemerlang","★★★★ - Very Good":"★★★★ - Sangat Baik","★★★ - Good":"★★★ - Baik","★★ - Fair":"★★ - Sederhana","★ - Poor":"★ - Lemah","Your Feedback":"Maklum Balas Anda","Write your feedback...":"Tulis maklum balas anda...","Submit Feedback":"Hantar Maklum Balas","Customer Reviews":"Ulasan Pelanggan","No feedback yet. Be the first to leave a review.":"Belum ada maklum balas. Jadilah yang pertama memberikan ulasan.",
+"Main Dishes":"Hidangan Utama","Search menu…":"Cari menu…","All":"Semua","Total":"Jumlah","No dishes found.":"Tiada hidangan ditemui.","Bioled Egg":"Telur Rebus","Sunny Egg":"Telur Mata","Extra Nasi Lemak":"Nasi Lemak Tambahan","Spiced Chicken":"Ayam Berempah","Butterchicken":"Ayam Mentega","Squid Crispy":"Sotong Rangup","Squid sambal":"Sotong Sambal","Eggs":"Telur","Chicken":"Ayam","Squid":"Sotong","Add-on":"Tambahan","Add to Cart":"Tambah ke Troli","No dishes found.":"Tiada hidangan ditemui.",
+"Our Location":"Lokasi Kami","Address:":"Alamat:","Opening hours:":"Waktu operasi:","closed wednesday, 7:30 am – 11:30 am":"tutup pada hari Rabu, 7:30 pagi – 11:30 pagi","Get Directions":"Dapatkan Arah","Look for the shop front shown in the photo.":"Cari bahagian hadapan kedai seperti dalam gambar.",
+"Memories with Kedai Port Nasik Lemak.":"Kenangan bersama Kedai Port Nasik Lemak.","Kedai Port Nasik Lemak History.":"Sejarah Kedai Port Nasik Lemak.",
+"PORT NASIK LEMAK began with a special recipe passed down through generations, inherited from the owner's beloved mother. Inspired by her mother's traditional cooking, the owner carries forward the family recipe with a passion for preserving the authentic taste and nostalgic flavours of traditional nasi lemak.":"PORT NASIK LEMAK bermula dengan resipi istimewa yang diwarisi turun-temurun daripada ibu tersayang pemilik. Diilhamkan oleh masakan tradisional ibunya, pemilik meneruskan resipi keluarga ini dengan penuh minat untuk mengekalkan rasa asli dan nostalgia nasi lemak tradisional.",
+"As times change and food trends evolve, the owner decided to give traditional nasi lemak a modern twist by introducing a variety of creative and innovative menu selections that cater to today's younger generation. While embracing modern flavours and food trends, the original taste and heritage of traditional nasi lemak remain at the heart of every dish.":"Seiring perubahan zaman dan trend makanan, pemilik mengambil keputusan untuk memberikan sentuhan moden kepada nasi lemak tradisional dengan memperkenalkan pelbagai pilihan menu yang kreatif dan inovatif untuk generasi muda. Walaupun menggabungkan cita rasa moden dan trend makanan, rasa asli serta warisan nasi lemak tradisional tetap menjadi keutamaan setiap hidangan.",
+"The name PORT NASIK LEMAK carries a special meaning. The word “Port” represents a favourite destination or gathering place for nasi lemak lovers. It reflects the concept of a place where customers can explore and enjoy a wide variety of nasi lemak dishes, offering different flavours, combinations and choices to suit everyone's preferences.":"Nama PORT NASIK LEMAK mempunyai maksud yang istimewa. Perkataan “Port” mewakili destinasi kegemaran atau tempat berkumpul bagi pencinta nasi lemak. Ia menggambarkan sebuah tempat untuk pelanggan meneroka dan menikmati pelbagai hidangan nasi lemak dengan cita rasa, gabungan dan pilihan yang memenuhi citarasa masing-masing.",
+"Established in 2019, PORT NASIK LEMAK aims to preserve the traditional family recipe while continuously introducing new ideas and innovations to make nasi lemak more exciting and appealing to every generation.":"Ditubuhkan pada tahun 2019, PORT NASIK LEMAK berhasrat mengekalkan resipi tradisional keluarga sambil memperkenalkan idea dan inovasi baharu agar nasi lemak lebih menarik untuk setiap generasi.",
+"Vision":"Visi","To be the favourite nasi lemak destination.":"Menjadi destinasi nasi lemak pilihan ramai.","Mission":"Misi","Fresh food, friendly service, fair prices.":"Makanan segar, layanan mesra dan harga berpatutan.","Values":"Nilai","Quality, cleanliness, authentic taste and honesty.":"Kualiti, kebersihan, rasa asli dan kejujuran.","Why Choose Us":"Mengapa Pilih Kami","🌿 Fresh ingredients daily":"🌿 Bahan segar setiap hari","🌶️ Homemade sambal":"🌶️ Sambal buatan sendiri","💰 Affordable prices":"💰 Harga berpatutan","💬 Easy ordering":"💬 Pesanan mudah","Contact Us":"Hubungi Kami","Order for Delivery - Foodpanda":"Pesan untuk Penghantaran - Foodpanda","Authentic nasi lemak for everyone.":"Nasi lemak asli untuk semua.","Links":"Pautan","All rights reserved.":"Hak cipta terpelihara.",
+"Your Cart":"Troli Anda","Your cart is empty.":"Troli anda kosong.","Base price":"Harga asas","Item subtotal":"Jumlah menu","Remarks":"Catatan","Add a remark (e.g. less spicy, no onions)":"Tambah catatan (cth. kurang pedas, tanpa bawang)","Checkout":"Ke Pembayaran","Close":"Tutup","Cancel":"Batal","Choose add-ons":"Pilih tambahan","Payment":"Pembayaran","Go to menu":"Pergi ke menu","Table Number":"Nombor Meja","Please select your table number":"Sila pilih nombor meja anda","Payment Method":"Kaedah Pembayaran","Pay at Counter":"Bayar di Kaunter","Please make your payment at the counter when you collect your order.":"Sila buat pembayaran di kaunter semasa mengambil pesanan anda.","Place Order":"Buat Pesanan","please enter your table number":"sila masukkan nombor meja anda","Order ":"Pesanan "," placed successfully":" berjaya dibuat","Please pay ":"Sila bayar "," at the counter.":" di kaunter.","Back to Menu":"Kembali ke Menu","Thank you! Your feedback has been submitted.":"Terima kasih! Maklum balas anda telah dihantar.","Please select a rating before submitting.":"Sila pilih penilaian sebelum menghantar.","Table ":"Meja ","Table 1":"Meja 1","Table 2":"Meja 2","Table 3":"Meja 3","Table 4":"Meja 4","Table 5":"Meja 5","Table 6":"Meja 6","Table 7":"Meja 7","Table 8":"Meja 8","Table 9":"Meja 9","Table 10":"Meja 10","Table 11":"Meja 11","Table 11A":"Meja 11A"
+};
+let currentLanguage=localStorage.getItem("pnlLanguage")||"en";
+function tr(value){return currentLanguage==="bm"?(LANG_TEXT[value]||value):value;}
+function translatePage(){
+ document.documentElement.lang=currentLanguage==="bm"?"ms":"en";
+ document.querySelectorAll("body *").forEach(el=>{
+  for(const node of el.childNodes){
+   if(node.nodeType===Node.TEXT_NODE){if(node.__englishText===undefined)node.__englishText=node.nodeValue;const original=node.__englishText;const clean=original.trim();if(clean){let translated=tr(clean);if(currentLanguage==="bm"&&translated===clean){for(const key of Object.keys(LANG_TEXT).sort((a,b)=>b.length-a.length)){if(key.length>8&&translated.includes(key))translated=translated.split(key).join(LANG_TEXT[key]);}}node.nodeValue=original.replace(clean,translated);}}
+  }
+  ["placeholder","title","aria-label"].forEach(attr=>{if(el.hasAttribute(attr)){const key="__en_"+attr;if(el[key]===undefined)el[key]=el.getAttribute(attr);el.setAttribute(attr,tr(el[key]));}});
+ });
+ const select=document.getElementById("languageSelect");if(select)select.value=currentLanguage;
+}
+function setLanguage(value){currentLanguage=value;localStorage.setItem("pnlLanguage",value);translatePage();renderMenu();if(document.getElementById("drawer").classList.contains("on"))drawCart();}
+document.getElementById("languageSelect").addEventListener("change",e=>setLanguage(e.target.value));
+/* ===== END LANGUAGE SELECTOR ===== */
+
+/* ===== EDIT THESE ===== */
+/* WhatsApp: use Find & Replace in Notepad to change 60123456789 to your number (country code, no + or spaces) */
+const YT_ID="";                    // YouTube video ID for background sound, e.g. "dQw4w9WgXcQ"
+const SLIDES=[                     // hero slider: photos and videos
+ {t:"image",s:"slides/slide1.jpg"},
+ {t:"image",s:"slides/slide2.jpg"},
+ {t:"video",s:"slides/video1.mp4"}
+];
+const MENU=[
+ {k:"NLSC",n:"Nasi Lemak Sotong Crispy",p:12.9,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber,spicy sambal with Crispy fried squid ."},
+ {k:"NLSS",n:"Nasi Lemak Sotong Sambal",p:12.9,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Squid sambal."},
+ {k:"NLAB",n:"Nasi Lemak Ayam Berempah",p:7.5,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Spiced fried chicken."},
+ {k:"NLBC",n:"Nasi Lemak Butter Chicken",p:12.9,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal withCreamy butter chicken."},
+ {k:"NLCP",n:"Nasi Lemak Chicken Popcorn",p:11.9,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with chicken popcorn."},
+ {k:"NLTM",n:"Nasi Lemak Telur Mata",p:5,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal With a fried egg."},
+ {k:"NLTR",n:"Nasi Lemak Telur Rebus",p:5,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with a boiled egg."},
+ {k:"NLSCD",n:"Nasi Lemak Sotong Crispy Double",p:22.9,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Double portion of crispy squid."},
+ {k:"NLSSD",n:"Nasi Lemak Sotong Sambal Double",p:22.9,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Double portion of sambal squid."},
+ {k:"NLBCD",n:"Nasi Lemak Butter Chicken Double",p:22.9,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Double portion of butter chicken."},
+ {k:"NLCPD",n:"Nasi Lemak Chicken Popcorn Double",p:18.9,d:"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Double portion of chicken popcorn."},
+ {k:"NT",n:"Nasi Tambah",p:3.50,d:"Extra nasi lemak rice.",c:"addon"},
+ {k:"SL",n:"Sambal",p:2.00,d:"Extra homemade sambal.",c:"addon"},
+ {k:"AB",n:"Ayam Berempah",p:5.50,d:"Spiced fried chicken.",c:"addon"},
+ {k:"TM",n:"Telur Mata",p:1.50,d:"Fried egg.",c:"addon"},
+ {k:"TR",n:"Telur Rebus",p:1.50,d:"Boiled egg.",c:"addon"},
+ {k:"SC",n:"Sotong Crispy",p:10.50,d:"Crispy fried squid.",c:"addon"},
+ {k:"SS",n:"Sotong Sambal",p:10.50,d:"Squid cooked with sambal.",c:"addon"},
+ {k:"BC",n:"Butter Chicken",p:10.50,d:"Chicken with creamy butter sauce.",c:"addon"},
+ {k:"CP",n:"Chicken Popcorn",p:9.00,d:"Crispy chicken popcorn.",c:"addon"}
+];
+const ADD=[["Sambal",2],["Extra Nasi Lemak",3.50],["Bioled Egg",1.50],["Sunny Egg",1.50],["Chicken Popcorn",9],["Spiced Chicken",5.50],["Butterchicken",10.50],["Squid Crispy",10.50],["Squid sambal",10.50]];   // add-on prices: please confirm
+/* ====================== */
+const $=s=>document.querySelector(s),RM=n=>"RM "+n.toFixed(2);
+let cart=[],sl=0,musicOn=true;
+const art=`<svg viewBox="0 0 200 200"><rect width="200" height="200" fill="#3d7a28"/><path d="M0 150q100-60 200 0v50H0z" fill="#2c5f1c"/><circle cx="100" cy="100" r="62" fill="#e8c88a"/><ellipse cx="100" cy="92" rx="40" ry="28" fill="#fffdf6"/><ellipse cx="124" cy="110" rx="26" ry="16" fill="#b5651d"/><circle cx="70" cy="118" r="12" fill="#f2b705"/></svg>`;
+const MENU_BM={"Nasi Lemak Sotong Crispy":"Nasi Lemak Sotong Rangup","Nasi Lemak Sotong Sambal":"Nasi Lemak Sotong Sambal","Nasi Lemak Ayam Berempah":"Nasi Lemak Ayam Berempah","Nasi Lemak Butter Chicken":"Nasi Lemak Ayam Mentega","Nasi Lemak Chicken Popcorn":"Nasi Lemak Ayam Popcorn","Nasi Lemak Telur Mata":"Nasi Lemak Telur Mata","Nasi Lemak Telur Rebus":"Nasi Lemak Telur Rebus","Nasi Lemak Sotong Crispy Double":"Nasi Lemak Sotong Rangup Berganda","Nasi Lemak Sotong Sambal Double":"Nasi Lemak Sotong Sambal Berganda","Nasi Lemak Butter Chicken Double":"Nasi Lemak Ayam Mentega Berganda","Nasi Lemak Chicken Popcorn Double":"Nasi Lemak Ayam Popcorn Berganda","Nasi Tambah":"Nasi Tambahan","Sambal":"Sambal","Ayam Berempah":"Ayam Berempah","Telur Mata":"Telur Mata","Telur Rebus":"Telur Rebus","Sotong Crispy":"Sotong Rangup","Sotong Sambal":"Sotong Sambal","Butter Chicken":"Ayam Mentega","Chicken Popcorn":"Ayam Popcorn"};
+const MENU_DESC_BM={"Coconut rice served with crispy anchovies, peanuts, fresh cucumber,spicy sambal with Crispy fried squid .":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar, sambal pedas dan sotong goreng rangup.","Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Squid sambal.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar, sambal pedas dan sotong sambal.","Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Spiced fried chicken.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar, sambal pedas dan ayam goreng berempah.","Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal withCreamy butter chicken.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar, sambal pedas dan ayam mentega berkrim.","Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with chicken popcorn.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar, sambal pedas dan ayam popcorn.","Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal With a fried egg.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar, sambal pedas dan telur mata.","Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with a boiled egg.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar, sambal pedas dan telur rebus.","Extra nasi lemak rice.":"Nasi lemak tambahan.","Extra homemade sambal.":"Sambal buatan sendiri tambahan.","Spiced fried chicken.":"Ayam goreng berempah.","Fried egg.":"Telur mata.","Boiled egg.":"Telur rebus.","Crispy fried squid.":"Sotong goreng rangup.","Squid cooked with sambal.":"Sotong dimasak dengan sambal.","Chicken with creamy butter sauce.":"Ayam dengan sos mentega berkrim.","Crispy chicken popcorn.":"Ayam popcorn rangup.",
+"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Double portion of crispy squid.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar dan sambal pedas dengan dua hidangan sotong goreng rangup.",
+"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Double portion of sambal squid.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar dan sambal pedas dengan dua hidangan sotong sambal.",
+"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Double portion of butter chicken.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar dan sambal pedas dengan dua hidangan ayam mentega.",
+"Coconut rice served with crispy anchovies, peanuts, fresh cucumber, spicy sambal with Double portion of chicken popcorn.":"Nasi lemak bersama ikan bilis rangup, kacang, timun segar dan sambal pedas dengan dua hidangan ayam popcorn."};
+function menuName(m){return currentLanguage==="bm"?(MENU_BM[m.n]||m.n):m.n;}
+function menuDesc(m){return currentLanguage==="bm"?(MENU_DESC_BM[m.d]||m.d):m.d;}
+function card(m){const i=MENU.indexOf(m);return `<div class="card"><div class="ph" onclick="openItem(${i})">${art}<img src="images/${m.k}.jpg" alt="${menuName(m)}" onerror="this.remove()"></div><div class="b"><div class="code">${m.k}</div><h3>${menuName(m)}</h3><p class="description">${menuDesc(m)}</p><div class="price">${RM(m.p)}</div><button class="btn" onclick="openItem(${i})">${tr("Add to Cart")}</button></div></div>`}
+let selectedCategory="all";
+function setCategory(category){
+ selectedCategory=category;
+ document.querySelectorAll("#categoryFilter button").forEach(button=>{
+  button.classList.toggle("active",button.dataset.category===category);
+ });
+ renderMenu();
+}
+function renderMenu(){
+ const q=$("#q").value.toLowerCase();
+ const filtered=MENU.filter(m=>{
+  const textMatch=(m.n+m.d+m.k).toLowerCase().includes(q);
+  const name=m.n.toLowerCase();
+  const categoryMatch=
+   selectedCategory==="all"||
+   (selectedCategory==="Add-on"&&m.c==="addon")||
+   (selectedCategory==="eggs"&&!m.c&&(name.includes("telur")||name.includes("egg")))||
+   (selectedCategory==="chicken"&&!m.c&&(name.includes("chicken")||name.includes("ayam")))||
+   (selectedCategory==="squid"&&!m.c&&name.includes("sotong"));
+  return textMatch&&categoryMatch;
+ });
+ $("#menuGrid").innerHTML=filtered.map(card).join("")||`<p>${tr("No dishes found.")}</p>`;
+}
+function openModal(h){$("#mbox").innerHTML=h;$("#modal").classList.add("on");translatePage()}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").onclick=e=>{if(e.target.id=="modal")closeModal()};
+function openItem(i){const m=MENU[i];
+openModal(`<h3>${menuName(m)}</h3><p>${menuDesc(m)}</p><p class="price">${RM(m.p)}</p><b>${tr("Choose add-ons")}</b>${ADD.map((a,j)=>`<label class="opt"><span><input type="checkbox" value="${j}"> ${currentLanguage==="bm"?({"Extra Nasi Lemak":"Nasi Lemak Tambahan","Bioled Egg":"Telur Rebus","Sunny Egg":"Telur Mata","Chicken Popcorn":"Ayam Popcorn","Spiced Chicken":"Ayam Berempah","Butterchicken":"Ayam Mentega","Squid Crispy":"Sotong Rangup","Squid sambal":"Sotong Sambal"}[a[0]]||a[0]):a[0]}</span><span>+${RM(a[1])}</span></label>`).join("")}<p style="margin-top:14px"><button class="btn" onclick="addCart(${i})">${tr("Add to Cart")}</button> <button class="btn o" onclick="closeModal()">${tr("Cancel")}</button></p>`)}
+function addCart(i){
+ const m=MENU[i];
+ const ex=[...document.querySelectorAll("#mbox input:checked")].map(x=>ADD[Number(x.value)]);
+ const addOnTotal=ex.reduce((sum,a)=>sum+a[1],0);
+ cart.push({n:m.n,base:m.p,p:m.p+addOnTotal,ex:ex.map(a=>({n:a[0],p:a[1]}))});
+ closeModal();upd();drawCart();$("#drawer").classList.add("on");
+}
+const total=()=>cart.reduce((s,c)=>s+c.p,0);
+function upd(){$("#cnt").textContent=cart.length}
+function addOnDisplayName(name){
+ const bm={"Sambal":"Sambal","Extra Nasi Lemak":"Nasi Lemak Tambahan","Bioled Egg":"Telur Rebus","Sunny Egg":"Telur Mata","Chicken Popcorn":"Ayam Popcorn","Spiced Chicken":"Ayam Berempah","Butterchicken":"Ayam Mentega","Squid Crispy":"Sotong Rangup","Squid sambal":"Sotong Sambal"};
+ return currentLanguage==="bm"?(bm[name]||name):name;
+}
+function cartItemHTML(c,i,allowRemove=true){
+ const name=currentLanguage==="bm"?(MENU_BM[c.n]||c.n):c.n;
+ const base=c.base??c.p;
+ const extras=(c.ex||[]).map(x=>typeof x==="string"?{n:x,p:0}:x);
+ return `<div class="cart-item">
+  <div class="cart-item-head"><div class="cart-item-nameprice"><span>${name}</span><span class="cart-item-price">${RM(base)}</span></div>${allowRemove?`<a class="cart-remove" href="#" aria-label="Remove item" onclick="cart.splice(${i},1);upd();drawCart();return false">✕</a>`:""}</div>
+  ${extras.length?`<div class="cart-breakdown">${extras.map(x=>`<div class="cart-breakdown-line"><span>+ ${addOnDisplayName(x.n)}</span><span>${RM(x.p)}</span></div>`).join("")}</div>`:""}
+  <div class="cart-item-total"><span>${currentLanguage==="bm"?"Jumlah menu":"Item subtotal"}</span><span>${RM(c.p)}</span></div>
+  <label style="display:block;margin-top:9px;font:600 .84rem system-ui,sans-serif;color:var(--g)">${tr("Remarks")}</label>
+  <textarea class="cart-remarks" rows="2" placeholder="${tr("Add a remark (e.g. less spicy, no onions)")}" oninput="cart[${i}].remarks=this.value">${escapeHTML(c.remarks||"")}</textarea>
+ </div>`;
+}
+function drawCart(){
+ $("#drawer").innerHTML=`<h3>${tr("Your Cart")}</h3>${cart.map((c,i)=>cartItemHTML(c,i,true)).join("")||`<p>${tr("Your cart is empty.")}</p>`}<div class="row cart-grand-total"><b>${tr("Total")}</b><b>${RM(total())}</b></div><p><button class="btn" onclick="checkout()" ${cart.length?"":"disabled"}>${tr("Checkout")}</button> <button class="btn o" onclick="$('#drawer').classList.remove('on')">${tr("Close")}</button></p>`;
+}
+function checkout(){$("#drawer").classList.remove("on");renderPay();location.hash="payment"}
+let selectedTable="";
+function renderPay(res){
+ const v=$("#v-payment");
+ if(!cart.length&&!res){v.innerHTML=`<div class="sec"><h2>Payment</h2></div><p style="text-align:center">Your cart is empty. <a href="#menu">Go to menu</a></p>`;translatePage();return}
+ if(res){v.innerHTML=`<div class="sec"><h2>Payment</h2></div><div class="box">${res}<p style="text-align:center"><a class="btn" href="#menu">Back to Menu</a></p></div>`;translatePage();return}
+ v.innerHTML=`<div class="sec"><h2>Payment</h2></div><div class="box">
+ ${cart.map((c,i)=>cartItemHTML(c,i,false)).join("")}
+ <div class="row cart-grand-total"><b>Total</b><b>${RM(total())}</b></div>
+ <h3 style="margin-top:18px">Table Number</h3>
+ <select id="tableNumber" onchange="selectedTable=this.value" style="width:100%;padding:12px;border:1px solid var(--beige);border-radius:8px;font-size:1rem">
+  <option value="">Please select your table number</option>
+  <option value="1">Table 1</option><option value="2">Table 2</option>
+  <option value="3">Table 3</option><option value="4">Table 4</option>
+  <option value="5">Table 5</option><option value="6">Table 6</option>
+  <option value="7">Table 7</option><option value="8">Table 8</option>
+  <option value="9">Table 9</option><option value="10">Table 10</option>
+  <option value="11">Table 11</option><option value="11A">Table 11A</option>
+ </select>
+ <h3 style="margin-top:18px">Payment Method</h3>
+ <p style="text-align:center;padding:14px;border:2px solid var(--acc);border-radius:10px;background:#fff">Pay at Counter</p>
+ <p style="text-align:center;color:var(--muted)">Please make your payment at the counter when you collect your order.</p>
+ <p style="text-align:center"><button class="btn" onclick="confirmPay()">Place Order</button></p>
+ </div>`;translatePage();
+}
+function confirmPay(){
+ if(!selectedTable){
+  alert("please enter your table number");
+  return;
+ }
+ const no="PNL"+Date.now().toString().slice(-6),t=total();
+ const o=`<div class="status pen">Order ${no} placed successfully<br><small>Table ${selectedTable}<br>Please pay ${RM(t)} at the counter.</small></div>`;
+ cart=[];upd();selectedTable="";renderPay(o);
+}
+$("#cartBtn").onclick=()=>{drawCart();$("#drawer").classList.toggle("on")};
+$("#burger").onclick=()=>$("#nav").classList.toggle("open");
+$("#q").oninput=renderMenu;
+/* slider */
+const sb=$("#slides");
+SLIDES.forEach((x,i)=>{const d=document.createElement("div");d.className="sl";
+d.innerHTML=x.t=="video"?`<video src="${x.s}" muted playsinline preload="metadata" onerror="this.remove()"></video>`:`<img src="${x.s}" alt="" onerror="this.remove()">`;sb.appendChild(d);
+$("#dots").insertAdjacentHTML("beforeend",`<i onclick="show(${i})"></i>`)});
+let slideTimer;
+function show(i){
+ sl=(i+SLIDES.length)%SLIDES.length;
+ clearTimeout(slideTimer);
+ document.querySelectorAll(".sl").forEach((e,j)=>{
+  e.classList.toggle("on",j==sl);
+  const v=e.querySelector("video");
+  if(v){
+   v.onended=null;
+   if(j==sl){
+    v.currentTime=0;
+    v.play().catch(()=>{});
+    v.onended=()=>go(1);
+   }else{
+    v.pause();
+    v.currentTime=0;
+   }
+  }
+ });
+ document.querySelectorAll("#dots i").forEach((e,j)=>e.classList.toggle("on",j==sl));
+ if(!document.querySelectorAll(".sl")[sl].querySelector("video")){
+  slideTimer=setTimeout(()=>go(1),6000);
+ }
+}
+function go(n){show(sl+n)}
+show(0);
+/* background music (YouTube) */
+function startMusic(){if(!YT_ID||!musicOn)return;if(!$("#ytbox").firstChild)$("#ytbox").innerHTML=`<iframe width="200" height="200" src="https://www.youtube.com/embed/${YT_ID}?autoplay=1&loop=1&playlist=${YT_ID}" allow="autoplay" title="Background music"></iframe>`}
+function stopMusic(){$("#ytbox").innerHTML=""}
+function toggleMusic(){musicOn=!musicOn;$("#music").textContent="🎵 Music: "+(musicOn?"on":"off");musicOn?startMusic():stopMusic()}
+function route(){const v=(location.hash||"#home").slice(1);const k=["home","menu","location","gallery","about","payment"].includes(v)?v:"home";
+document.querySelectorAll(".view").forEach(e=>e.classList.toggle("on",e.id=="v-"+k));
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==k));
+$("#heroBox").style.display=k=="home"?"block":"none";$("#nav").classList.remove("open");
+if(k=="payment")renderPay();
+$("#music").classList.toggle("on",k=="menu"&&!!YT_ID);
+if(k=="menu")startMusic();else stopMusic();scrollTo(0,0)}
+addEventListener("hashchange",route);
+$("#best").innerHTML=MENU.slice(0,4).map(card).join("");
+
+const GALLERY_IMAGES = [
+  "gallery/gallery1.mp4",
+  "gallery/gallery2.mp4",
+  "gallery/gallery3.jpg",
+  "gallery/gallery4.jpg",
+  "gallery/gallery5.jpg",
+  "gallery/gallery6.jpg",
+  "gallery/gallery7.jpg",
+  "gallery/gallery8.jpg",
+  "gallery/gallery9.jpg",
+  "gallery/gallery10.jpg",
+  "gallery/gallery11.jpg",
+  "gallery/gallery12.jpg",
+  "gallery/gallery13.jpg",
+  "gallery/gallery14.jpg",
+  "gallery/gallery15.jpg",
+  "gallery/gallery16.mp4",
+  "gallery/gallery17.jpg",
+  "gallery/gallery18.jpg",
+  "gallery/gallery19.jpg",
+  "gallery/gallery20.mp4",
+];
+
+
+function loadGallery() {
+  const photos = GALLERY_IMAGES;
+
+  $("#galleryGrid").innerHTML = photos.map((src, i) => {
+    const isVideo = /\.(mp4|webm|ogg)$/i.test(src);
+
+    if (isVideo) {
+      return `
+        <div class="card">
+          <video
+            class="gallery-photo"
+            controls
+            playsinline
+            preload="metadata"
+            style="background:#000;"
+          >
+            <source src="${src}" type="video/mp4">
+            Your browser does not support video.
+          </video>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="card">
+        <img
+          class="gallery-photo"
+          src="${src}"
+          alt="Gallery photo ${i + 1}"
+          onerror="this.closest('.card').style.display='none'"
+        >
+      </div>
+    `;
+  }).join("");
+}
+
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+
+// Customer reviews: use IndexedDB for more reliable browser-local persistence.
+// Existing localStorage reviews are migrated automatically when possible.
+const FEEDBACK_STORAGE_KEY = "pnlFeedback";
+const FEEDBACK_DB_NAME = "KedaiPortNasikLemak";
+const FEEDBACK_DB_VERSION = 1;
+let feedbackDbPromise;
+
+function openFeedbackDB(){
+ if(!("indexedDB" in window)) return Promise.reject(new Error("IndexedDB is unavailable"));
+ if(!feedbackDbPromise){
+  feedbackDbPromise = new Promise((resolve,reject)=>{
+   const request = indexedDB.open(FEEDBACK_DB_NAME, FEEDBACK_DB_VERSION);
+   request.onupgradeneeded = ()=>{
+    const db = request.result;
+    if(!db.objectStoreNames.contains("reviews")) db.createObjectStore("reviews");
+   };
+   request.onsuccess = ()=>resolve(request.result);
+   request.onerror = ()=>reject(request.error || new Error("Could not open review storage"));
+   request.onblocked = ()=>reject(new Error("Review storage is blocked"));
+  });
+ }
+ return feedbackDbPromise;
+}
+
+function readLegacyFeedback(){
+ try {
+  const saved = localStorage.getItem(FEEDBACK_STORAGE_KEY);
+  if(!saved) return [];
+  const parsed = JSON.parse(saved);
+  return Array.isArray(parsed) ? parsed.filter(r => r && typeof r === "object") : [];
+ } catch(error) {
+  console.warn("Unable to read older saved reviews:", error);
+  return [];
+ }
+}
+
+async function getSavedFeedback(){
+ try {
+  const db = await openFeedbackDB();
+  const stored = await new Promise((resolve,reject)=>{
+   const tx = db.transaction("reviews", "readonly");
+   const request = tx.objectStore("reviews").get("all");
+   request.onsuccess = ()=>resolve(request.result);
+   request.onerror = ()=>reject(request.error);
+  });
+  if(Array.isArray(stored)) return stored;
+
+  // One-time migration of reviews previously saved with localStorage.
+  const legacy = readLegacyFeedback();
+  if(legacy.length){
+   await saveFeedbackToDB(legacy);
+   return legacy;
+  }
+  return [];
+ } catch(error) {
+  console.warn("Using browser localStorage for reviews:", error);
+  return readLegacyFeedback();
+ }
+}
+
+async function saveFeedbackToDB(reviews){
+ const db = await openFeedbackDB();
+ await new Promise((resolve,reject)=>{
+  const tx = db.transaction("reviews", "readwrite");
+  tx.objectStore("reviews").put(reviews, "all");
+  tx.oncomplete = ()=>resolve();
+  tx.onerror = ()=>reject(tx.error || new Error("Could not save reviews"));
+  tx.onabort = ()=>reject(tx.error || new Error("Review save was cancelled"));
+ });
+}
+
+async function saveFeedback(reviews){
+ try {
+  await saveFeedbackToDB(reviews);
+  return true;
+ } catch(error) {
+  console.warn("IndexedDB review save failed; trying localStorage:", error);
+  try {
+   localStorage.setItem(FEEDBACK_STORAGE_KEY, JSON.stringify(reviews));
+   return true;
+  } catch(storageError) {
+   console.error("Unable to save customer review:", storageError);
+   alert("Your review could not be saved in this browser. Please check your browser storage settings and try again.");
+   return false;
+  }
+ }
+}
+
+const ratingLabels={1:"Poor",2:"Fair",3:"Good",4:"Very Good",5:"Excellent"};
+function setFeedbackRating(value){
+ const rating=Math.max(0,Math.min(5,Number(value)||0));
+ $("#feedbackRating").value=rating?String(rating):"";
+ document.querySelectorAll("#ratingStars .rating-star").forEach(button=>{
+  const active=Number(button.dataset.rating)<=rating;
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-pressed",String(Number(button.dataset.rating)===rating));
+ });
+ $("#ratingCaption").textContent=rating?tr(ratingLabels[rating]):tr("Select your rating");
+}
+document.querySelectorAll("#ratingStars .rating-star").forEach(button=>{
+ button.addEventListener("click",()=>{
+  setFeedbackRating(button.dataset.rating);
+  $("#feedbackStatus").classList.remove("show");
+ });
+});
+async function loadFeedback(){
+ const reviews=await getSavedFeedback();
+ $("#feedbackList").innerHTML=reviews.length?reviews.slice().reverse().map(r=>`<div class="feedback-entry"><b>${escapeHTML(r.name || "Customer")}</b><div style="color:#b88a1a">${"★".repeat(Math.max(0,Math.min(5,Number(r.rating)||0)))}${"☆".repeat(5-Math.max(0,Math.min(5,Number(r.rating)||0)))}</div><p>${escapeHTML(r.comment || "")}</p><small style="color:var(--muted)">${escapeHTML(r.date || "")}</small></div>`).join(""):"<p>No feedback yet. Be the first to leave a review.</p>";
+}
+$("#feedbackForm").addEventListener("submit",async function(e){
+ e.preventDefault();
+ const form=this;
+ const status=$("#feedbackStatus");
+ if(!$("#feedbackRating").value){
+  status.textContent=tr("Please select a rating before submitting.");
+  status.classList.add("show");
+  document.querySelector('#ratingStars .rating-star').focus();
+  return;
+ }
+ const submitButton=form.querySelector('button[type="submit"]');
+ submitButton.disabled=true;
+ try {
+  const reviews=await getSavedFeedback();
+  reviews.push({name:$("#feedbackName").value.trim(),rating:$("#feedbackRating").value,comment:$("#feedbackComment").value.trim(),date:new Date().toLocaleDateString()});
+  if(await saveFeedback(reviews)){
+   form.reset();
+   setFeedbackRating(0);
+   await loadFeedback();
+   status.textContent=tr("Thank you! Your feedback has been submitted.");
+   status.classList.add("show");
+  }
+ } finally {
+  submitButton.disabled=false;
+ }
+});
+$("#feedbackForm").addEventListener("input",()=>$("#feedbackStatus").classList.remove("show"));
+// Refresh the displayed list if the legacy localStorage fallback changes in another tab.
+window.addEventListener("storage",function(event){
+ if(event.key===FEEDBACK_STORAGE_KEY) loadFeedback();
+});
+loadGallery();loadFeedback();
+renderMenu();route();translatePage();
+</script>
+</body>
+</html>
